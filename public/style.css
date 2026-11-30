@@ -1,95 +1,70 @@
-/* Farver og skrift samlet her, så de kan tilpasses KU's designprofil (E5). */
+/* KU's designguide (ku.dk/designguide): primærfarver KU-rød/-grå/-sort, webpalettens Teal-tema til heatmappet
+   (temaer må ikke kombineres), Inter til brødtekst og EB Garamond til H1-H3. KU-logoet bruges ikke (kræver tilladelse). */
 :root {
-  --font: "Helvetica Neue", Arial, sans-serif;
-  --tekst: #1d1d1b;
-  --daempet: #5c5c5c;
+  --ku-roed: #901a1e;
+  --ku-graa: #666666;
+  --ku-sort: #1d1d1d;
+  --teal-100: #e2eef1;
+  --teal-200: #b7d7de;
+  --teal-300: #2a7481;
+  --teal-400: #0e5969;
+  --font: "Inter", Arial, sans-serif;
+  --font-overskrift: "EB Garamond", Georgia, serif;
+  --tekst: var(--ku-sort);
+  --daempet: var(--ku-graa);
   --linje: #d9d9d6;
   --baggrund: #ffffff;
-  --flade: #f5f5f3;
-  --spildevand: #1f6f78;
-  --bande: #8a1c24;
-  --fokus: #0b5cad;
+  --flade: #f2f2f2;
+  --spildevand: var(--ku-sort);
+  --fokus: var(--teal-400);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--baggrund); color: var(--tekst); font: 16px/1.5 var(--font); }
 #app { max-width: 1400px; margin: 0 auto; padding: 16px; }
-h1 { font-size: 1.6rem; margin: 0 0 8px; }
-h2 { font-size: 1.25rem; margin: 32px 0 8px; }
-h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+h1, h2, h3 { font-family: var(--font-overskrift); font-weight: 400; }
+h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 1.6rem; margin: 40px 0 8px; }
+h3 { font-size: 1.25rem; margin: 20px 0 6px; }
+b, strong, summary { font-weight: 600; }
+a { color: var(--teal-400); }
+
+.ku-afsender { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 16px 10px; border-top: 6px solid var(--ku-roed); border-bottom: 1px solid var(--linje); max-width: 1400px; margin: 0 auto; }
+.ku-navn { font-family: var(--font-overskrift); font-variant: small-caps; letter-spacing: .06em; font-size: 1.15rem; color: var(--ku-sort); }
+.ku-enhed { font-size: .9rem; color: var(--ku-graa); }
+.antal-stor { font-family: var(--font-overskrift); font-size: 2.4rem !important; line-height: 1; font-weight: 400; }
 .lead { max-width: 70ch; margin: 0 0 16px; }
 .note { color: var(--daempet); font-size: .875rem; max-width: 80ch; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
 
 .kontroller { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; margin-bottom: 12px; }
 .kontroller select { font: inherit; padding: 4px 8px; margin-left: 6px; }
-.visning { border: 0; padding: 0; margin: 0; display: flex; gap: 12px; align-items: center; }
-.visning legend { float: left; margin-right: 8px; padding: 0; }
 
 .kort-wrap { position: relative; display: flex; border: 1px solid var(--linje); }
 #kort { flex: 1; height: 620px; background: #eef1f2; }
 #panel { width: 380px; max-height: 620px; overflow-y: auto; border-left: 1px solid var(--linje); padding: 16px; position: relative; background: var(--baggrund); }
 #panel h2 { margin-top: 0; font-size: 1.15rem; padding-right: 24px; }
 .luk { position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 1.5rem; cursor: pointer; line-height: 1; }
-.faner { display: flex; gap: 4px; border-bottom: 1px solid var(--linje); margin: 12px 0; }
-.faner button { font: inherit; border: 0; background: none; padding: 6px 10px; cursor: pointer; border-bottom: 3px solid transparent; }
-.faner button[aria-selected="true"] { border-color: var(--tekst); font-weight: 600; }
-.forbehold { background: var(--flade); padding: 8px 10px; font-size: .85rem; border-left: 3px solid var(--daempet); margin: 12px 0; }
+.forbehold { background: var(--teal-100); padding: 8px 10px; font-size: .85rem; border-left: 3px solid var(--teal-300); margin: 12px 0; }
 .nogletal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
 .nogletal div { background: var(--flade); padding: 8px; }
 .nogletal b { display: block; font-size: 1.2rem; }
 .nogletal span { font-size: .8rem; color: var(--daempet); }
 
-.profil-row { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 6px; font-size: .85rem; margin: 3px 0; }
-.profil-bar { position: relative; height: 12px; background: var(--flade); }
-.profil-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--spildevand); }
-.profil-bar .lands { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tekst); }
-.profil-row .v { text-align: right; font-variant-numeric: tabular-nums; }
-.profil-row.valgt { font-weight: 600; }
-
-.grp { border-top: 1px solid var(--linje); padding: 8px 0; }
-.grp button.navn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--fokus); cursor: pointer; text-decoration: underline; }
-.grp .meta { font-size: .85rem; color: var(--daempet); }
-.styrke { display: inline-block; font-size: .75rem; padding: 0 6px; border: 1px solid currentColor; border-radius: 2px; margin-left: 4px; }
-
 .forklaring { position: absolute; left: 10px; bottom: 24px; z-index: 500; background: rgba(255,255,255,.95); padding: 8px 10px; font-size: .8rem; border: 1px solid var(--linje); }
 .forklaring .rk { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
-.forklaring .c { display: inline-block; border-radius: 50%; background: var(--spildevand); opacity: .55; }
-.forklaring .b { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--bande); }
-.forklaring .d { display: inline-block; width: 10px; height: 10px; transform: rotate(45deg); border: 2px solid var(--bande); background: #fff; }
-
-.bandeikon { background: var(--bande); color: #fff; font-size: 11px; font-weight: 700; border-radius: 9px; text-align: center; line-height: 18px; border: 1px solid #fff; }
-.uden-anlaeg { width: 12px; height: 12px; transform: rotate(45deg); border: 2px solid var(--bande); background: #fff; }
+.forklaring .c { display: inline-block; border-radius: 50%; background: rgba(29,29,29,.4); border: 1px solid #fff; }
+.forklaring .sw { display: inline-block; width: 14px; height: 14px; }
+.omr-tal { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.95); border: 1px solid var(--teal-400); font-weight: 600; font-size: 14px; line-height: 28px; text-align: center; color: var(--ku-sort); }
 
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linje); }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 details { margin: 12px 0; }
-summary { cursor: pointer; font-weight: 600; }
-
-.hier-row { display: grid; grid-template-columns: 160px 1fr 170px; gap: 8px; align-items: center; margin: 6px 0; font-size: .9rem; }
-.hier-skala { position: relative; height: 18px; background: var(--flade); }
-.hier-skala .ci { position: absolute; top: 8px; height: 2px; background: var(--daempet); }
-.hier-skala .pkt { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bande); }
-.hier-akse { display: grid; grid-template-columns: 160px 1fr 170px; gap: 8px; font-size: .75rem; color: var(--daempet); }
-.hier-akse div:nth-child(2) { display: flex; justify-content: space-between; }
-
-.kort-grp { border: 1px solid var(--linje); padding: 12px; margin: 8px 0; }
-.kort-grp h3 { margin: 0 0 4px; }
-.kort-grp.fremhaevet { outline: 3px solid var(--fokus); }
-.soeg input { font: inherit; padding: 4px 8px; margin-left: 6px; }
-.chip { font-size: .8rem; background: var(--flade); padding: 1px 6px; margin: 2px; display: inline-block; }
+summary { cursor: pointer; }
 
 @media (max-width: 767px) {
   .kort-wrap { flex-direction: column; }
   #kort { flex: none; height: 460px; }
   .forklaring { bottom: auto; top: 10px; left: auto; right: 10px; font-size: .75rem; }
   #panel { width: auto; max-height: none; border-left: 0; border-top: 1px solid var(--linje); }
-  .hier-row, .hier-akse { grid-template-columns: 90px 1fr 80px; }
 }
-
-/* Heatmap (ekstern og intern) */
-.omr-tal { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.92); border: 1px solid #1d1d1b; font-weight: 700; font-size: 14px; line-height: 28px; text-align: center; color: #1d1d1b; }
-.forklaring .sw { display: inline-block; width: 14px; height: 14px; }
-.forklaring .pkt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1d1d1b; border: 1px solid #fff; margin: 0 3px; }
-.liste { margin: 4px 0 8px; padding-left: 18px; font-size: .9rem; }
-.liste li { margin: 2px 0; }

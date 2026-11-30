@@ -1,8 +1,10 @@
 data/raw/
+data/kommuner.geojson
 *.xlsx
 exports/
+dist/
 __pycache__/
 .DS_Store
 public/vendor/
-data/kommuner.geojson
-public/data/omraader.geojson
+public/data/data_intern.json
+public/intern.html

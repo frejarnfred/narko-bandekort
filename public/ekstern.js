@@ -124,27 +124,53 @@
       '<div style="margin-top:6px"><b>Registrerede grupperinger</b> pr. område</div><div class="rk">' + s[0] + "&nbsp;" + trin.join("") + "&nbsp;" + s[1] + "</div>";
   }
 
+  // Stoffer hvor områdets anlæg ligger højest i forhold til landsniveau. Regnes pr. anlæg – ingen områdemedian,
+  // fordi anlæggene dækker forskelligt store oplande og en ikke-vægtet median ikke er områdets niveau.
+  function topStoffer(anl) {
+    return D.stoffer.filter(function (s) { return anl.every(function (a) { return a.maalinger[s].indeks != null; }); })
+      .map(function (s) {
+        var over = anl.filter(function (a) { return a.maalinger[s].indeks > 100; }).length;
+        var top = anl.slice().sort(function (a, b) { return b.maalinger[s].indeks - a.maalinger[s].indeks; })[0];
+        return { stof: s, over: over, maks: top.maalinger[s].indeks, maksAnl: top };
+      })
+      .sort(function (x, y) { return (y.over / anl.length) - (x.over / anl.length) || y.maks - x.maks; })
+      .slice(0, 3);
+  }
+
   function vaelg(id) {
     valgtId = id;
     skrivHash();
     lagOmr.setStyle(stilOmr);
     var p = $("panel");
     if (!id) { p.hidden = true; kort.invalidateSize(); postHoejde(); return; }
-    var o = omrById[id], m = o.median[stof];
-    var rows = o.anlaeg.map(function (aid) { return anlById[aid]; })
-      .sort(function (a, b) { return b.maalinger[stof].vaerdi - a.maalinger[stof].vaerdi; });
+    var o = omrById[id];
+    var anl = o.anlaeg.map(function (aid) { return anlById[aid]; });
+    var rows = anl.slice().sort(function (a, b) { return b.maalinger[stof].vaerdi - a.maalinger[stof].vaerdi; });
+    var vaerdier = anl.map(function (a) { return a.maalinger[stof].vaerdi; });
+    var lo = Math.min.apply(null, vaerdier), hi = Math.max.apply(null, vaerdier);
+    var harIndeks = anl.every(function (a) { return a.maalinger[stof].indeks != null; });
+    var over = anl.filter(function (a) { return a.maalinger[stof].indeks > 100; }).length;
+    var n = anl.length, anlOrd = "renseanlæg";
     var h = "<h2>" + esc(o.navn) + "</h2>" +
       '<div class="nogletal"><div><b class="antal-stor">' + o.antal_grupperinger + "</b><span>bande- og rocker" + antalOrd(o.antal_grupperinger) +
       " registreret som aktive eller til stede</span></div>" +
-      "<div><b>" + tal(m.vaerdi) + "</b><span>" + esc(stof) + ", median for områdets " + o.anlaeg.length + " renseanlæg (mg/1.000 pers./døgn)</span></div></div>" +
+      "<div><b>" + (n === 1 ? tal(lo) : tal(lo, hi < 100 ? 1 : 0) + "–" + tal(hi, hi < 100 ? 1 : 0)) + "</b><span>" + esc(stof) + ", " + (n === 1 ? "målt i områdets eneste renseanlæg" : "spænd mellem områdets " + n + " " + anlOrd) +
+      " (mg/1.000 pers./døgn)</span>" + (harIndeks ? "<span class='over'>" + over + " af " + n + " over landsmedianen</span>" : "") + "</div></div>" +
       "<h3>Renseanlæg</h3><table><thead><tr><th>Anlæg</th><th class='n'>" + esc(stof) + "</th><th class='n'>Indeks</th></tr></thead><tbody>" +
       rows.map(function (a) {
         var x = a.maalinger[stof];
         return "<tr><td>" + esc(a.navn) + " <span class='note'>(" + esc(a.by) + ")</span></td><td class='n'>" + tal(x.vaerdi) + "</td><td class='n'>" + (x.indeks == null ? "–" : x.indeks) + "</td></tr>";
       }).join("") + "</tbody></table>" +
-      "<p class='note'>Indeks 100 = landsmedianen for stoffet. Områdets højeste stoffer i forhold til landsniveau: " + o.top3.map(esc).join(", ") + ".</p>" +
+      '<section class="top3" aria-labelledby="top3-h"><h3 id="top3-h">Højest i forhold til landsniveau</h3><ol>' +
+      topStoffer(anl).map(function (t) {
+        return '<li><button type="button" class="top3-stof" data-stof="' + esc(t.stof) + '">' + esc(t.stof) + "</button>" +
+          "<span>" + t.over + " af " + n + " anlæg over landsmedianen · højeste indeks " + t.maks + " (" + esc(t.maksAnl.by) + ")</span></li>";
+      }).join("") + "</ol><p class='note'>Indeks 100 = landsmedianen for stoffet blandt de 29 renseanlæg. Indeks 200 er det dobbelte. Rangeret efter andelen af områdets anlæg over landsmedianen. Klik på et stof for at vise det på kortet.</p></section>" +
       '<div class="forbehold"><b>' + esc(D.tekster.fortolkning) + "</b><br>" + esc(D.tekster.forbehold_spildevand) + " " + esc(D.tekster.forbehold_bander) + "</div>";
     $("panel-indhold").innerHTML = h;
+    p.querySelectorAll(".top3-stof").forEach(function (b) {
+      b.onclick = function () { stof = b.dataset.stof; $("stof").value = stof; opdater(); vaelg(id); };
+    });
     p.hidden = false;
     kort.invalidateSize();
     postHoejde();

@@ -49,6 +49,13 @@ a { color: var(--teal-400); }
 .nogletal div { background: var(--flade); padding: 8px; }
 .nogletal b { display: block; font-size: 1.2rem; }
 .nogletal span { font-size: .8rem; color: var(--daempet); }
+.nogletal .over { display: block; margin-top: 4px; color: var(--tekst); }
+.top3 { border: 1px solid var(--teal-200); border-top: 3px solid var(--teal-400); padding: 10px 12px; margin: 16px 0 12px; }
+.top3 h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.top3 ol { margin: 0; padding-left: 1.4em; }
+.top3 li { margin: 6px 0; }
+.top3 li span { display: block; font-size: .85rem; color: var(--daempet); }
+.top3-stof { font: inherit; font-weight: 600; color: var(--teal-400); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 
 .forklaring { position: absolute; left: 10px; bottom: 24px; z-index: 500; background: rgba(255,255,255,.95); padding: 8px 10px; font-size: .8rem; border: 1px solid var(--linje); }
 .forklaring .rk { display: flex; align-items: center; gap: 6px; margin: 2px 0; }

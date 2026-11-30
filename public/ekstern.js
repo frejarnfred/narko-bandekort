@@ -17,8 +17,9 @@
   var omrById = {}, anlById = {};
 
   Promise.all([
-    fetch("data/data.json").then(function (r) { return r.json(); }),
-    fetch("data/omraader.geojson").then(function (r) { return r.json(); })
+    // ?v= sikrer, at kode og data altid kommer fra samme udgivelse (GitHub Pages cacher i 10 min.)
+    fetch("data/data.json?v=" + (window.VERSION || "")).then(function (r) { return r.json(); }),
+    fetch("data/omraader.geojson?v=" + (window.VERSION || "")).then(function (r) { return r.json(); })
   ]).then(function (res) {
     D = res[0]; GEO = res[1];
     D.anlaeg.forEach(function (a) { Object.keys(a.maalinger).forEach(function (s) { var m = a.maalinger[s]; a.maalinger[s] = { vaerdi: m[0], indeks: m[1], placering: m[2] }; }); anlById[a.id] = a; });

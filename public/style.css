@@ -40,7 +40,7 @@ a { color: var(--teal-400); }
 .kontroller select { font: inherit; padding: 4px 8px; margin-left: 6px; }
 
 .kort-wrap { position: relative; display: flex; border: 1px solid var(--linje); }
-#kort { flex: 1; height: 620px; background: #eef1f2; }
+#kort { flex: 1; height: 620px; background: var(--baggrund); }
 #panel { width: 380px; max-height: 620px; overflow-y: auto; border-left: 1px solid var(--linje); padding: 16px; position: relative; background: var(--baggrund); }
 #panel h2 { margin-top: 0; font-size: 1.15rem; padding-right: 24px; }
 .luk { position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 1.5rem; cursor: pointer; line-height: 1; }

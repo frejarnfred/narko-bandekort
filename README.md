@@ -4,6 +4,15 @@ Interaktivt kort over rusmidler i spildevandet fra 29 danske renseanlæg sammen 
 
 Kravspecifikation: se Observatoriets dokument "Kravspecifikation: Narko/Bandekort (webapp)".
 
+## To versioner
+
+| Side | Til | Viser |
+| --- | --- | --- |
+| `index.html` | Ekstern (embeddes på hjemmesiden) | Heatmap over de 8 områder farvet efter antal nævnte bande- og rockergrupperinger, renseanlæggene som punkter, og ved klik en liste over grupperinger og anlæg i området. Ingen spildevandstal. |
+| `intern.html` | Intern brug | Alt: spildevandsmålinger pr. stof, bandelag, narkorelevans, hierarki, cheat sheets og heatmap-laget, som kan slås til og fra. |
+
+**OBS:** `intern.html` ligger på samme offentlige adresse og er ikke beskyttet. Alle tal i `data.json` kan ses af alle. Skal den interne version være lukket, skal den ligge bag KU-login.
+
 ## Mapper
 
 | Mappe | Indhold |
@@ -13,6 +22,8 @@ Kravspecifikation: se Observatoriets dokument "Kravspecifikation: Narko/Bandekor
 | `public/data/data.json` | Data til appen, bygget af scriptet. Indeholder ingen citater. |
 | `config/` | Anlæg, områder, grupperinger, tekster og indstillinger. Ret her, ikke i koden. |
 | `scripts/build_data.py` | Læser Excel-arket og bygger `data.json`. |
+| `scripts/build_geo.py` | Lægger kommunegrænser sammen til de 8 områder og bygger `public/data/omraader.geojson`. Køres automatisk ved udgivelse. |
+| `config/kommuner.json` | Hvilke kommuner der hører til hvilket område på heatmap-kortet. |
 | `data/raw/` | Excel-arket. **Lægges aldrig i git** (se `.gitignore`). |
 | `exports/` | `beregninger.csv` med alle beregnede tal til kontrol. Lægges ikke i git. |
 
@@ -39,6 +50,7 @@ Typiske fejl:
 
 ```
 bash scripts/hent_vendor.sh   # første gang: henter Leaflet
+pip install shapely && python scripts/build_geo.py   # første gang: bygger områdekortet
 cd public
 python -m http.server 8000
 ```
@@ -65,6 +77,7 @@ python -m http.server 8000
 | `stofindeks` | Grænser for "bredt" og "specialiseret" stofsignal | 125 på 4 stoffer / 200 |
 | `narkorelevans_midlertidig` | Nationale narkotal, bruges indtil fanen kilder får kolonnen `narkorelateret` | fra arbejdsdokument |
 | `sted_til_omraade` | Hvilke stednavne i fanen kilder der hører til hvilket område | – |
+| `byer_uden_anlaeg_taeller_med` | Tæl grupperinger i byer uden renseanlæg (fx Randers) med i områdets antal på heatmappet | false |
 
 ## Kendte mangler i version 1
 

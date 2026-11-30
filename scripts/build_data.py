@@ -23,7 +23,10 @@ fejl, advarsler = [], []
 
 norm = lambda s: re.sub(r"\s+", "", str(s or "")).lower()
 anl_alias = {norm(a): x["id"] for x in ANL["anlaeg"] for a in x["aliaser"]}
-grp_alias = {norm(a): g["id"] for g in GRP["grupperinger"] for a in g["aliaser"]}
+grp_alias = defaultdict(list)  # et alias kan pege på flere grupperinger, fx "Immortals MC/Bandidos"
+for g in GRP["grupperinger"]:
+    for a in g["aliaser"]:
+        grp_alias[norm(a)].append(g["id"])
 grp_by_id = {g["id"]: g for g in GRP["grupperinger"]}
 
 
@@ -33,11 +36,12 @@ def split_grupper(s):
         d = del_.strip()
         if not d:
             continue
-        gid = grp_alias.get(norm(d))
-        if gid is None:
+        gids = grp_alias.get(norm(d))
+        if not gids:
             fejl.append(f"Ukendt gruppering '{d}' – tilføj den som alias i config/grupperinger.json")
-        elif gid not in ud:
-            ud.append(gid)
+        for gid in gids or []:
+            if gid not in ud:
+                ud.append(gid)
     return ud
 
 
@@ -151,8 +155,15 @@ for o in ANL["omraader"]:
         v = statistics.median(maal[a["id"]][s] for a in medl)
         med[s] = {"vaerdi": round(v, 2), "indeks": round(100 * v / landsmedian[s]) if landsmedian[s] >= s_cfg["min_landsmedian"] else None}
     top3 = sorted([s for s in stoffer if med[s]["indeks"] is not None], key=lambda s: -med[s]["indeks"])[:3]
+    # Grupperinger nævnt i området: ved områdets anlæg (+ byer uden anlæg, hvis slået til i indstillinger)
+    grp_omr = []
+    ekstra = [b["grupperinger"] for b in byer_ud if b.get("omraade") == o["id"]] if IND.get("byer_uden_anlaeg_taeller_med") else []
+    for kilde in [a["grupperinger"] for a in medl] + ekstra:
+        for gid in kilde:
+            if gid not in grp_omr and grp_by_id[gid].get("medtag") is not False:
+                grp_omr.append(gid)
     omraader_ud.append({"id": o["id"], "navn": o["navn"], "anlaeg": [a["id"] for a in medl], "median": med, "top3": top3,
-                        "tekst": TXT["omraade_tekster"].get(o["id"], "")})
+                        "grupperinger": grp_omr, "tekst": TXT["omraade_tekster"].get(o["id"], "")})
 
 # ---------- kilder: artikler pr. gruppering (nationalt og pr. område) ----------
 ws = wb["kilder"]

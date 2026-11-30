@@ -81,7 +81,15 @@ summary { cursor: pointer; font-weight: 600; }
 
 @media (max-width: 767px) {
   .kort-wrap { flex-direction: column; }
-  #kort { height: 460px; }
+  #kort { flex: none; height: 460px; }
+  .forklaring { bottom: auto; top: 10px; left: auto; right: 10px; font-size: .75rem; }
   #panel { width: auto; max-height: none; border-left: 0; border-top: 1px solid var(--linje); }
   .hier-row, .hier-akse { grid-template-columns: 90px 1fr 80px; }
 }
+
+/* Heatmap (ekstern og intern) */
+.omr-tal { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.92); border: 1px solid #1d1d1b; font-weight: 700; font-size: 14px; line-height: 28px; text-align: center; color: #1d1d1b; }
+.forklaring .sw { display: inline-block; width: 14px; height: 14px; }
+.forklaring .pkt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1d1d1b; border: 1px solid #fff; margin: 0 3px; }
+.liste { margin: 4px 0 8px; padding-left: 18px; font-size: .9rem; }
+.liste li { margin: 2px 0; }

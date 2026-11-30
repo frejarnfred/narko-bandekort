@@ -9,13 +9,18 @@
     maxR: 26, minR: 4
   };
 
-  var D, kort, lagSpild, lagBande, tilstand = { stof: "Kokain", bander: false, visning: "anlaeg", valgt: null, fane: "spild" };
+  var D, GEO, kort, lagSpild, lagBande, lagHeat, tilstand = { stof: "Kokain", bander: false, heat: true, visning: "anlaeg", valgt: null, fane: "spild" };
+  var FARVER = ["#f6e7e2", "#e9bcae", "#d38d7c", "#b55a4d", "#8a2a23"];  // samme skala som den eksterne version
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var tal = function (v, d) { return v == null ? "–" : Number(v).toLocaleString("da-DK", { minimumFractionDigits: d || 0, maximumFractionDigits: d == null ? 2 : d }); };
   var grpById = {}, omrById = {}, anlById = {};
 
-  fetch("data/data.json").then(function (r) { return r.json(); }).then(function (data) {
+  Promise.all([
+    fetch("data/data.json").then(function (r) { return r.json(); }),
+    fetch("data/omraader.geojson").then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var data = res[0]; GEO = res[1];
     D = data;
     // Udpak kompakt format fra build-scriptet
     D.anlaeg.forEach(function (a) { Object.keys(a.maalinger).forEach(function (s) { var m = a.maalinger[s]; a.maalinger[s] = { vaerdi: m[0], indeks: m[1], placering: m[2] }; }); });
@@ -38,12 +43,14 @@
     var p = new URLSearchParams(location.hash.slice(1));
     if (p.get("stof")) tilstand.stof = p.get("stof");
     tilstand.bander = p.get("bander") === "1";
+    tilstand.heat = p.get("heat") !== "0";
     if (p.get("visning") === "omraade") tilstand.visning = "omraade";
     if (p.get("valgt")) tilstand.valgt = p.get("valgt");
   }
   function skrivHash() {
     var p = new URLSearchParams({ stof: tilstand.stof });
     if (tilstand.bander) p.set("bander", "1");
+    if (!tilstand.heat) p.set("heat", "0");
     if (tilstand.visning === "omraade") p.set("visning", "omraade");
     if (tilstand.valgt) p.set("valgt", tilstand.valgt);
     history.replaceState(null, "", "#" + p.toString());
@@ -71,6 +78,8 @@
     sel.onchange = function () { tilstand.stof = sel.value; opdater(); if (tilstand.valgt) visPanel(tilstand.valgt); };
     $("bander").checked = tilstand.bander;
     $("bander").onchange = function (e) { tilstand.bander = e.target.checked; opdater(); };
+    $("heat").checked = tilstand.heat;
+    $("heat").onchange = function (e) { tilstand.heat = e.target.checked; opdater(); };
     document.querySelectorAll("input[name=visning]").forEach(function (r) {
       r.checked = r.value === tilstand.visning;
       r.onchange = function () { tilstand.visning = r.value; tilstand.valgt = null; $("panel").hidden = true; opdater(); };
@@ -82,6 +91,20 @@
   function tegnKort() {
     kort = L.map("kort", { minZoom: 6, maxZoom: 12, zoomSnap: 0.5 }).fitBounds([[54.55, 8.0], [57.75, 12.8]]);
     L.tileLayer(KORT.url, { attribution: KORT.attribution, maxZoom: 12 }).addTo(kort);
+    // Heatmap-lag ligger under cirklerne
+    kort.createPane("omr").style.zIndex = 350;
+    var v = D.omraader.map(function (o) { return o.grupperinger.length; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+    var heatFarve = function (n) { var t = hi === lo ? 1 : (n - lo) / (hi - lo); return FARVER[Math.min(FARVER.length - 1, Math.floor(t * FARVER.length))]; };
+    lagHeat = L.geoJSON(GEO, {
+      pane: "omr",
+      style: function (f) { return { fillColor: heatFarve(omrById[f.properties.id].grupperinger.length), fillOpacity: 0.5, color: "#fff", weight: 1 }; },
+      onEachFeature: function (f, layer) {
+        var o = omrById[f.properties.id];
+        layer.bindTooltip("<b>" + esc(o.navn) + "</b><br>" + o.grupperinger.length + " grupperinger nævnt", { sticky: true });
+        layer.on("click", function () { visPanel(o.id); });
+      }
+    });
+    lagHeat.lo = lo; lagHeat.hi = hi;
     lagSpild = L.layerGroup().addTo(kort);
     lagBande = L.layerGroup().addTo(kort);
   }
@@ -106,6 +129,7 @@
   function opdater() {
     skrivHash();
     lagSpild.clearLayers(); lagBande.clearLayers();
+    if (tilstand.heat) lagHeat.addTo(kort); else kort.removeLayer(lagHeat);
     var E = enheder();
     var max = Math.max.apply(null, D.anlaeg.map(function (a) { return a.maalinger[tilstand.stof].vaerdi; })) || 1;
     var r = function (v) { return Math.max(KORT.minR, Math.sqrt(v / max) * KORT.maxR); };  // areal ∝ værdi (S2)
@@ -144,6 +168,8 @@
     var h = "<b>" + esc(tilstand.stof) + "</b>, mg/1.000 personer/døgn" +
       '<div class="rk">' + s(max) + tal(max, 0) + '</div><div class="rk">' + s(max / 4) + tal(max / 4, 0) + "</div>";
     if (tilstand.bander) h += '<div class="rk"><span class="b"></span> grupperinger omtalt (tal = antal)</div><div class="rk"><span class="d"></span> by uden renseanlæg</div>';
+    if (tilstand.heat) h += '<div style="margin-top:6px"><b>Grupperinger nævnt</b> pr. område</div><div class="rk">' + lagHeat.lo + "&nbsp;" +
+      FARVER.map(function (c) { return '<span class="sw" style="background:' + c + '"></span>'; }).join("") + "&nbsp;" + lagHeat.hi + "</div>";
     $("forklaring").innerHTML = h;
   }
 

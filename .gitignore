@@ -1,0 +1,6 @@
+data/raw/
+*.xlsx
+exports/
+__pycache__/
+.DS_Store
+public/vendor/

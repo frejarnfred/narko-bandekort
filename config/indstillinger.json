@@ -1,6 +1,7 @@
 {
   "_note": "Alle valg fra kravspecifikationens åbne spørgsmål samles her. Ret værdierne og kør build-scriptet igen.",
   "tidsvindue_fra_aar": 2024,
+  "byer_uden_anlaeg_taeller_med": false,
   "datastyrke": {"hoej_min_n": 20, "mellem_min_n": 5},
   "narkorelevans_lokal_min_n": 5,
   "forholdstal_min_n": 20,
@@ -19,20 +20,22 @@
     "rosenhoej": [1, 2], "lgp": [1, 2], "mv": [1, 2], "husum-gruppen": [0, 4], "sydkystgruppen": [0, 4],
     "tingbjerg-202": [0, 2], "black-army": [0, 1], "boegetorvsgruppen": [0, 1], "navajo-mc": [0, 1],
     "a23": [0, 1], "tsp-gruppen": [0, 1], "mongrel-mob": [0, 1], "vang-gruppen": [0, 1],
-    "oest-gruppen": [0, 1], "nord-gruppen": [0, 1]
+    "oest-gruppen": [0, 1], "nord-gruppen": [0, 1], "immortals-mc": [0, 1]
   },
   "sted_til_omraade": [
     ["københ", "hovedstaden"], ["købenahvn", "hovedstaden"], ["kbh", "hovedstaden"], ["husum", "hovedstaden"],
     ["gladsaxe", "hovedstaden"], ["ishøj", "hovedstaden"], ["brøndby", "hovedstaden"], ["bagsværd", "hovedstaden"],
-    ["lyngby", "hovedstaden"], ["glostrup", "hovedstaden"], ["hørsholm", "hovedstaden"], ["amager", "hovedstaden"],
+    ["lyngby", "hovedstaden"], ["glostrup", "hovedstaden"], ["amager", "hovedstaden"], ["greve", "hovedstaden"],
     ["odense", "fyn"], ["kerteminde", "fyn"], ["nyborg", "fyn"],
     ["esbjerg", "syd-sydvestjylland"], ["kolding", "syd-sydvestjylland"], ["fredericia", "syd-sydvestjylland"], ["vejle", "syd-sydvestjylland"],
+    ["sønderborg", "syd-sydvestjylland"], ["aabenraa", "syd-sydvestjylland"], ["haderslev", "syd-sydvestjylland"], ["tønder", "syd-sydvestjylland"],
     ["herning", "midtjylland"], ["ikast", "midtjylland"], ["silkeborg", "midtjylland"], ["horsens", "midtjylland"], ["viborg", "midtjylland"], ["løsning", "midtjylland"],
     ["århus", "aarhus"], ["aarhus", "aarhus"], ["randers", "aarhus"], ["skanderborg", "aarhus"],
     ["aalborg", "nordjylland"], ["nørresundby", "nordjylland"], ["hjørring", "nordjylland"], ["hobro", "nordjylland"],
     ["køge", "midt-syd-oestsjaelland"], ["næstved", "midt-syd-oestsjaelland"], ["sydsjælland", "midt-syd-oestsjaelland"],
     ["ringsted", "midt-syd-oestsjaelland"], ["slagelse", "midt-syd-oestsjaelland"], ["roskilde", "midt-syd-oestsjaelland"],
+    ["nykøbing f", "midt-syd-oestsjaelland"], ["lolland", "midt-syd-oestsjaelland"], ["vordingborg", "midt-syd-oestsjaelland"],
     ["holbæk", "nord-vestsjaelland"], ["hillerød", "nord-vestsjaelland"], ["helsingør", "nord-vestsjaelland"],
-    ["kvistgård", "nord-vestsjaelland"], ["kalundborg", "nord-vestsjaelland"], ["sjællands odde", "nord-vestsjaelland"]
+    ["kvistgård", "nord-vestsjaelland"], ["kalundborg", "nord-vestsjaelland"], ["sjællands odde", "nord-vestsjaelland"], ["hørsholm", "nord-vestsjaelland"]
   ]
 }

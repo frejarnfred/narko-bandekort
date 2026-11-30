@@ -29,9 +29,9 @@
     {"id": "aalborg-oest", "navn": "Aalborg Renseanlæg Øst", "by": "Aalborg Ø", "omraade": "nordjylland", "aliaser": ["Aalborg Ø"]},
     {"id": "mariagerfjord", "navn": "Mariagerfjord Renseanlæg", "by": "Hobro", "omraade": "nordjylland", "aliaser": ["Hobro"]},
     {"id": "lynetten-nordre", "navn": "Lynetten Nordre", "by": "København C/N", "omraade": "hovedstaden", "aliaser": ["København C, N"],
-     "koordinat_rettelse": [55.708, 12.612], "note": "Samme koordinater som Lynetten Søndre i arket. Forskudt lidt, så begge punkter kan ses."},
+     "koordinat_rettelse": [55.703, 12.592], "note": "Samme koordinater som Lynetten Søndre i arket. Forskudt lidt, så begge punkter kan ses."},
     {"id": "lynetten-soendre", "navn": "Lynetten Søndre", "by": "København C", "omraade": "hovedstaden", "aliaser": ["København C"],
-     "koordinat_rettelse": [55.692, 12.628], "note": "Samme koordinater som Lynetten Nordre i arket. Forskudt lidt, så begge punkter kan ses."},
+     "koordinat_rettelse": [55.694, 12.596], "note": "Samme koordinater som Lynetten Nordre i arket. Forskudt lidt, så begge punkter kan ses."},
     {"id": "maaloev", "navn": "Måløv Renseanlæg", "by": "København NV", "omraade": "hovedstaden", "aliaser": ["København NV"]},
     {"id": "damhusaaen", "navn": "Damhusåen Renseanlæg", "by": "København V", "omraade": "hovedstaden", "aliaser": ["København V"]},
     {"id": "avedoere", "navn": "Avedøre Renseanlæg", "by": "København SV (Avedøre)", "omraade": "hovedstaden", "aliaser": ["København SV (Avedøre)"],
@@ -48,11 +48,11 @@
   "byer_uden_anlaeg": [
     {"by": "Randers", "koordinat": [56.46, 10.04], "omraade": "aarhus"},
     {"by": "Kalundborg", "koordinat": [55.68, 11.09], "omraade": "nord-vestsjaelland"},
-    {"by": "Nykøbing Falster", "koordinat": [54.77, 11.87], "omraade": null},
+    {"by": "Nykøbing Falster", "koordinat": [54.77, 11.87], "omraade": "midt-syd-oestsjaelland"},
     {"by": "Helsingør", "koordinat": [56.03, 12.59], "omraade": "nord-vestsjaelland"},
     {"by": "Roskilde", "koordinat": [55.64, 12.08], "omraade": "midt-syd-oestsjaelland"},
-    {"by": "Hørsholm", "koordinat": [55.88, 12.50], "omraade": "hovedstaden"},
+    {"by": "Hørsholm", "koordinat": [55.88, 12.50], "omraade": "nord-vestsjaelland"},
     {"by": "Nyborg", "koordinat": [55.31, 10.79], "omraade": "fyn"},
-    {"by": "Sønderborg", "koordinat": [54.91, 9.79], "omraade": null}
+    {"by": "Sønderborg", "koordinat": [54.91, 9.79], "omraade": "syd-sydvestjylland"}
   ]
 }

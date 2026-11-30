@@ -1,11 +1,11 @@
 {
-  "_note": "Masterliste over grupperinger. 'aliaser' samler alle stavemåder fra Excel-arket (sammenlignes uden store/små bogstaver og mellemrum). 'tekst', 'alliancer' og 'konflikter' er cheat sheet-indhold, som Observatoriet skriver og godkender. 'medtag': false betyder at stavemåden tælles, men ikke vises som selvstændig gruppering.",
+  "_note": "Masterliste over grupperinger. 'aliaser' samler alle stavemåder fra Excel-arket (sammenlignes uden store/små bogstaver og mellemrum). 'tekst', 'alliancer' og 'konflikter' er cheat sheet-indhold, som Observatoriet skriver og godkender. Samme alias på flere grupperinger betyder, at posten tælles hos dem alle. 'medtag': false betyder at stavemåden tælles, men ikke vises som selvstændig gruppering.",
   "grupperinger": [
     {"id": "ltf", "navn": "Loyal to Familia", "kort": "LTF", "type": "Bande", "status": "Forbudt", "aliaser": ["LTF", "Loyal to Familia", "Loyal To Familia"], "tekst": "", "alliancer": ["tingbjerg-202"], "konflikter": ["nnv", "ha", "husum-gruppen", "comanches", "a23", "unknown-team"]},
     {"id": "ha", "navn": "Hells Angels", "kort": "HA", "type": "Rocker", "status": "Aktiv", "aliaser": ["HA", "Hells Angels", "Hell's Angels", "Hells Angles"], "tekst": "", "alliancer": ["ak81", "nnv"], "konflikter": ["ltf"]},
     {"id": "ak81", "navn": "AK81", "kort": "AK81", "type": "Rocker (støttegruppe til HA)", "status": "Aktiv", "aliaser": ["AK81", "Støtte gruppe til HA"], "tekst": "", "alliancer": ["ha"], "konflikter": []},
     {"id": "nnv", "navn": "NNV", "kort": "NNV", "type": "Bande", "status": "Aktiv", "aliaser": ["NNV"], "tekst": "", "alliancer": ["ha", "a23", "unknown-team"], "konflikter": ["ltf"]},
-    {"id": "bandidos", "navn": "Bandidos", "kort": "Bandidos", "type": "Rocker", "status": "Forbudt", "aliaser": ["Bandidos", "Immortals MC/Bandidos", "Immortals MC", "Inmortales MC"], "tekst": "", "alliancer": [], "konflikter": ["mv"]},
+    {"id": "bandidos", "navn": "Bandidos", "kort": "Bandidos", "type": "Rocker", "status": "Forbudt", "aliaser": ["Bandidos", "Immortals MC/Bandidos"], "tekst": "", "alliancer": [], "konflikter": ["mv"]},
     {"id": "comanches", "navn": "Comanches", "kort": "Comanches", "type": "Rocker", "status": "Aktiv", "aliaser": ["Comanches", "Comanhes", "Comaches", "Commanches"], "tekst": "", "alliancer": ["navajo-mc"], "konflikter": ["ltf"]},
     {"id": "unknown-team", "navn": "Unknown Team", "kort": "Unknown Team", "type": "Bande", "status": "Aktiv", "aliaser": ["Unknown Team", "UnknownTeam", "Unkownteam", "Unknownteam", "Unkown team", "Uknown Team"], "tekst": "", "alliancer": ["nnv"], "konflikter": ["ltf"]},
     {"id": "gt", "navn": "GT-gruppen", "kort": "GT", "type": "Bande", "status": "Aktiv", "aliaser": ["GT", "GT-gruppen"], "tekst": "", "alliancer": [], "konflikter": ["a12"]},
@@ -15,6 +15,7 @@
     {"id": "vo", "navn": "VO/Vollsmosebanden", "kort": "VO", "type": "Bande", "status": "Ukendt", "aliaser": ["VO", "Vollsmosebanden", "ukendt gruppering i Volsmosse"], "tekst": "", "alliancer": [], "konflikter": []},
     {"id": "black-army", "navn": "Black Army", "kort": "Black Army", "type": "Bande", "status": "Opløst", "aliaser": ["Black army", "Black Army"], "tekst": "", "alliancer": [], "konflikter": []},
     {"id": "boegetorvsgruppen", "navn": "Bøgetorvsgruppen", "kort": "Bøgetorvsgruppen", "type": "Lokal gruppering", "status": "Opløst", "aliaser": ["Bøgetorvsgruppen", "Bøgetorvsgruppen (nu nedlukket)"], "tekst": "", "alliancer": [], "konflikter": []},
+    {"id": "immortals-mc", "navn": "Immortals MC", "kort": "Immortals MC", "type": "Rocker", "status": "Ukendt", "aliaser": ["Immortals MC", "Inmortales MC", "Immortals MC/Bandidos"], "tekst": "", "alliancer": [], "konflikter": []},
     {"id": "navajo-mc", "navn": "Navajo MC", "kort": "Navajo MC", "type": "Rocker", "status": "Aktiv", "aliaser": ["Navajo MC"], "tekst": "", "alliancer": ["comanches"], "konflikter": []},
     {"id": "sydkystgruppen", "navn": "Sydkystgruppen", "kort": "Sydkystgruppen", "type": "Lokal gruppering", "status": "Ukendt", "aliaser": ["Sydkystgruppen", "Sydkystruppen"], "tekst": "", "alliancer": [], "konflikter": []},
     {"id": "husum-gruppen", "navn": "Husum-gruppen", "kort": "Husum-gruppen", "type": "Lokal gruppering", "status": "Ukendt", "aliaser": ["Husum-gruppen", "Husumgruppen"], "tekst": "", "alliancer": [], "konflikter": ["ltf"]},

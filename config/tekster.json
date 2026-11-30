@@ -1,6 +1,8 @@
 {
   "_note": "Alle tekster i appen. Skal godkendes af Observatoriet før lancering. Pladsholdere i [kantede parenteser] skal udfyldes.",
   "titel": "Spildevand og bandeomtale i Danmark",
+  "titel_ekstern": "Bande- og rockergrupperinger i medierne",
+  "intro_ekstern": "Kortet viser, hvor mange bande- og rockergrupperinger der er nævnt i medierne i hvert område i 2024–2026, ifølge Kriminologisk Observatoriums kortlægning. Punkterne viser de renseanlæg, hvor Institut for Retsmedicin, Aarhus Universitet, måler rusmidler i spildevandet. Tallene viser omtale i medierne, ikke gruppernes størrelse eller aktivitet.",
   "intro": "Kortet viser målinger af rusmidler i spildevandet fra 29 danske renseanlæg sammen med Kriminologisk Observatoriums kortlægning af, hvilke bande- og rockergrupperinger der er omtalt i medierne i de samme områder. De to datatyper er indsamlet uafhængigt af hinanden. Kortet viser geografisk sammenfald, ikke årsagssammenhæng.",
   "forbehold_spildevand": "Tallene gælder hele oplandet til et renseanlæg og siger intet om, hvem der har brugt eller solgt stoffet.",
   "forbehold_bander": "Kortlægningen dokumenterer registrerede mediefremstillinger, ikke gruppernes størrelse eller samlede aktivitet.",

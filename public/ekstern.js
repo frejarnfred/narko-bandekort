@@ -6,8 +6,9 @@
   "use strict";
 
   var KORT = { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap-bidragydere", maxR: 22, minR: 4 };
-  // KU-webpalettens Teal-tema (100–400) fra lys til mørk.
-  var FARVER = ["#e2eef1", "#b7d7de", "#5f97a3", "#2a7481", "#0e5969"];
+  // KU-webpalettens Teal-tema, trin 100–400 fra lys til mørk. Temaet har netop fire farver,
+  // og designguiden tillader hverken mellemtoner eller at kombinere temaer.
+  var FARVER = ["#e2eef1", "#b7d7de", "#2a7481", "#0e5969"];
 
   var D, GEO, kort, lagOmr, lagSpild, valgtId = null, stof = "Kokain";
   var $ = function (id) { return document.getElementById(id); };

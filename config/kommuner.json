@@ -1,0 +1,15 @@
+{
+  "_note": "Hvilke kommuner der tegnes som en del af hvert område på heatmap-kortet. Navnene skal matche 'label_dk' i kildefilen. Kommuner, der ikke står her (fx Bornholm), vises som 'ikke dækket'. Valgene er analytiske forenklinger og skal godkendes af Observatoriet.",
+  "kilde": "https://raw.githubusercontent.com/magnuslarsen/geoJSON-Danish-municipalities/3a3d918f9c193687aedd0dde7ebf0787edf43af7/municipalities/municipalities.geojson",
+  "etiket_placering": {"_note": "Valgfri: flyt tal-etiketten for et område [breddegrad, længdegrad]", "hovedstaden": [55.66, 12.33]},
+  "omraader": {
+    "fyn": ["Odense", "Assens", "Faaborg-Midtfyn", "Kerteminde", "Nyborg", "Nordfyns", "Middelfart", "Svendborg", "Langeland", "Ærø"],
+    "syd-sydvestjylland": ["Esbjerg", "Fanø", "Varde", "Vejen", "Billund", "Kolding", "Fredericia", "Vejle", "Haderslev", "Aabenraa", "Sønderborg", "Tønder"],
+    "midtjylland": ["Horsens", "Hedensted", "Silkeborg", "Herning", "Ikast-Brande", "Ringkøbing-Skjern", "Holstebro", "Struer", "Lemvig", "Skive", "Viborg"],
+    "aarhus": ["Århus", "Skanderborg", "Favrskov", "Odder", "Samsø", "Syddjurs", "Norddjurs", "Randers"],
+    "nordjylland": ["Aalborg", "Hjørring", "Frederikshavn", "Brønderslev-Dronninglund", "Jammerbugt", "Mariagerfjord", "Rebild", "Thisted", "Morsø", "Vesthimmerland", "Læsø"],
+    "hovedstaden": ["København", "Frederiksberg", "Gentofte", "Gladsaxe", "Lyngby-Taarbæk", "Herlev", "Ballerup", "Rødovre", "Hvidovre", "Brøndby", "Glostrup", "Albertslund", "Høje-Taastrup", "Ishøj", "Vallensbæk", "Tårnby", "Dragør", "Furesø", "Egedal", "Rudersdal", "Greve"],
+    "midt-syd-oestsjaelland": ["Køge", "Solrød", "Stevns", "Roskilde", "Lejre", "Ringsted", "Sorø", "Slagelse", "Næstved", "Faxe", "Vordingborg", "Guldborgsund", "Lolland"],
+    "nord-vestsjaelland": ["Hillerød", "Helsingør", "Fredensborg", "Gribskov", "Halsnæs", "Allerød", "Hørsholm", "Frederikssund", "Holbæk", "Kalundborg", "Odsherred"]
+  }
+}

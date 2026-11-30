@@ -4,3 +4,5 @@ exports/
 __pycache__/
 .DS_Store
 public/vendor/
+data/kommuner.geojson
+public/data/omraader.geojson

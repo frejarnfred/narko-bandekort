@@ -1,6 +1,6 @@
 /* Narko/Bandekort – EKSTERN version.
    Viser spildevandsmålinger pr. renseanlæg og ANTALLET af bande- og rockergrupperinger, der er registreret
-   som aktive eller til stede i hvert område. Ingen gruppenavne, narkotal eller områdetekster.
+   som aktive eller til stede i hver af de fem regioner. Ingen gruppenavne, narkotal eller regionstekster.
    Datafilen (data/data.json) indeholder kun disse oplysninger. Kriminologisk Observatorium, KU */
 (function () {
   "use strict";
@@ -23,7 +23,7 @@
   ]).then(function (res) {
     D = res[0]; GEO = res[1];
     D.anlaeg.forEach(function (a) { Object.keys(a.maalinger).forEach(function (s) { var m = a.maalinger[s]; a.maalinger[s] = { vaerdi: m[0], indeks: m[1], placering: m[2] }; }); anlById[a.id] = a; });
-    D.omraader.forEach(function (o) { Object.keys(o.median).forEach(function (s) { var m = o.median[s]; o.median[s] = { vaerdi: m[0], indeks: m[1] }; }); omrById[o.id] = o; });
+    D.omraader.forEach(function (o) { omrById[o.id] = o; });
     var p = new URLSearchParams(location.hash.slice(1));
     if (p.get("stof") && D.stoffer.indexOf(p.get("stof")) >= 0) stof = p.get("stof");
     tekster();
@@ -75,7 +75,7 @@
   }
 
   function tegnKort() {
-    kort = L.map("kort", { minZoom: 6, maxZoom: 11, zoomSnap: 0.5 }).fitBounds([[54.55, 8.0], [57.75, 12.8]]);
+    kort = L.map("kort", { minZoom: 6, maxZoom: 11, zoomSnap: 0.5 }).fitBounds([[54.55, 8.0], [57.75, 15.2]]);
     L.tileLayer(KORT.url, { attribution: KORT.attribution, maxZoom: 11, opacity: 0.6 }).addTo(kort);
     lagOmr = L.geoJSON(GEO, {
       style: stilOmr,
@@ -121,11 +121,11 @@
     var c = function (v) { var d = 2 * Math.max(KORT.minR, Math.sqrt(v / max) * KORT.maxR); return '<span class="c" style="width:' + d + "px;height:" + d + 'px"></span>'; };
     $("forklaring").innerHTML = "<b>" + esc(stof) + "</b>, mg/1.000 personer/døgn" +
       '<div class="rk">' + c(max) + tal(max, 0) + '</div><div class="rk">' + c(max / 4) + tal(max / 4, 0) + "</div>" +
-      '<div style="margin-top:6px"><b>Registrerede grupperinger</b> pr. område</div><div class="rk">' + s[0] + "&nbsp;" + trin.join("") + "&nbsp;" + s[1] + "</div>";
+      '<div style="margin-top:6px"><b>Registrerede grupperinger</b> pr. region</div><div class="rk">' + s[0] + "&nbsp;" + trin.join("") + "&nbsp;" + s[1] + "</div>";
   }
 
-  // Stoffer hvor områdets anlæg ligger højest i forhold til landsniveau. Regnes pr. anlæg – ingen områdemedian,
-  // fordi anlæggene dækker forskelligt store oplande og en ikke-vægtet median ikke er områdets niveau.
+  // Stoffer hvor regionens anlæg ligger højest i forhold til landsniveau. Regnes pr. anlæg – ingen regionsmedian,
+  // fordi anlæggene dækker forskelligt store oplande og en ikke-vægtet median ikke er regionens niveau.
   function topStoffer(anl) {
     return D.stoffer.filter(function (s) { return anl.every(function (a) { return a.maalinger[s].indeks != null; }); })
       .map(function (s) {
@@ -154,7 +154,7 @@
     var h = "<h2>" + esc(o.navn) + "</h2>" +
       '<div class="nogletal"><div><b class="antal-stor">' + o.antal_grupperinger + "</b><span>bande- og rocker" + antalOrd(o.antal_grupperinger) +
       " registreret som aktive eller til stede</span></div>" +
-      "<div><b>" + (n === 1 ? tal(lo) : tal(lo, hi < 100 ? 1 : 0) + "–" + tal(hi, hi < 100 ? 1 : 0)) + "</b><span>" + esc(stof) + ", " + (n === 1 ? "målt i områdets eneste renseanlæg" : "spænd mellem områdets " + n + " " + anlOrd) +
+      "<div><b>" + (n === 1 ? tal(lo) : tal(lo, hi < 100 ? 1 : 0) + "–" + tal(hi, hi < 100 ? 1 : 0)) + "</b><span>" + esc(stof) + ", " + (n === 1 ? "målt i regionens eneste renseanlæg" : "spænd mellem regionens " + n + " " + anlOrd) +
       " (mg/1.000 pers./døgn)</span>" + (harIndeks ? "<span class='over'>" + over + " af " + n + " over landsmedianen</span>" : "") + "</div></div>" +
       "<h3>Renseanlæg</h3><table><thead><tr><th>Anlæg</th><th class='n'>" + esc(stof) + "</th><th class='n'>Indeks</th></tr></thead><tbody>" +
       rows.map(function (a) {
@@ -165,7 +165,7 @@
       topStoffer(anl).map(function (t) {
         return '<li><button type="button" class="top3-stof" data-stof="' + esc(t.stof) + '">' + esc(t.stof) + "</button>" +
           "<span>" + t.over + " af " + n + " anlæg over landsmedianen · højeste indeks " + t.maks + " (" + esc(t.maksAnl.by) + ")</span></li>";
-      }).join("") + "</ol><p class='note'>Indeks 100 = landsmedianen for stoffet blandt de 29 renseanlæg. Indeks 200 er det dobbelte. Rangeret efter andelen af områdets anlæg over landsmedianen. Klik på et stof for at vise det på kortet.</p></section>" +
+      }).join("") + "</ol><p class='note'>Indeks 100 = landsmedianen for stoffet blandt de 29 renseanlæg. Indeks 200 er det dobbelte. Rangeret efter andelen af regionens anlæg over landsmedianen. Klik på et stof for at vise det på kortet.</p></section>" +
       '<div class="forbehold"><b>' + esc(D.tekster.fortolkning) + "</b><br>" + esc(D.tekster.forbehold_spildevand) + " " + esc(D.tekster.forbehold_bander) + "</div>";
     $("panel-indhold").innerHTML = h;
     p.querySelectorAll(".top3-stof").forEach(function (b) {
@@ -178,7 +178,7 @@
 
   function tabel() {
     var rows = D.anlaeg.slice().sort(function (a, b) { return b.maalinger[stof].vaerdi - a.maalinger[stof].vaerdi; });
-    $("tabel").innerHTML = "<table><caption class='note'>" + esc(stof) + ", mg pr. 1.000 personer pr. døgn</caption><thead><tr><th>Renseanlæg</th><th>Område</th><th class='n'>Måling</th><th class='n'>Indeks</th><th class='n'>Placering</th><th class='n'>Registrerede grupperinger i området</th></tr></thead><tbody>" +
+    $("tabel").innerHTML = "<table><caption class='note'>" + esc(stof) + ", mg pr. 1.000 personer pr. døgn</caption><thead><tr><th>Renseanlæg</th><th>Region</th><th class='n'>Måling</th><th class='n'>Indeks</th><th class='n'>Placering</th><th class='n'>Registrerede grupperinger i regionen</th></tr></thead><tbody>" +
       rows.map(function (a) {
         var x = a.maalinger[stof];
         return "<tr><td>" + esc(a.navn) + "</td><td>" + esc(omrById[a.omraade].navn) + "</td><td class='n'>" + tal(x.vaerdi) + "</td><td class='n'>" +
